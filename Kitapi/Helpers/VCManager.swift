@@ -67,6 +67,9 @@ struct VCManager {
     static func openNewPasswordVC() -> NewPasswordViewController? {
         return storyBoard.instantiateViewController(identifier: NewPasswordViewController.sbIdentifier) as? NewPasswordViewController
     }
+    static func openViewAllChoresVC() -> AllChoresViewController? {
+        return kitapiTabStoryBoard.instantiateViewController(identifier: AllChoresViewController.sbIdentifier) as? AllChoresViewController
+    }
     
     static func openCreateChildProfileVC() -> ChildProfileViewController? {
         let vc = storyBoard.instantiateViewController(identifier: ChildProfileViewController.sbIdentifier) as? ChildProfileViewController

@@ -6,8 +6,8 @@
 //
 
 import UIKit
-import Kingfisher
 import AVFoundation
+import Kingfisher
 
 class ChoreDescriptionViewController: UIViewController {
     
