@@ -558,6 +558,7 @@ extension CreateChoreViewController {
         self.toTimeTextField.customTextField.setPlaceholder(text: APPConstants.timePlaceholder)
         self.toTimeTextField.showLeftView()
         
+        self.choreTextField.dropDownBtn.addTarget(self, action: #selector(searchChore), for: .touchUpInside)
         self.choreDescpTextField.dropDownBtn.addTarget(self, action: #selector(micTapped), for: .touchUpInside)
         
         self.recurrenceType = .once

@@ -144,11 +144,12 @@ extension GameViewController: UICollectionViewDelegate, UICollectionViewDataSour
         }
         let game = self.games[indexPath.item]
         let color = self.colorForGame(id: game.id)
-        self.gameURL = game.htmlUrl?.url ?? ""
+      
         
         gameCell.populateGameCell(games: game, color: color)
-        gameCell.onPlayButtonTapped = {
-            self.startGame(gameId: game.id)
+        gameCell.onPlayButtonTapped = { [weak self] in
+            self?.gameURL = game.htmlUrl?.url ?? ""
+            self?.startGame(gameId: game.id)
         }
         return gameCell
     }

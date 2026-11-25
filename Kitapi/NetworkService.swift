@@ -70,8 +70,10 @@ class APIClient {
                 }
             } else if (statusCode == 401) || (statusCode == 403) {
                 let errorResponse = try JSONDecoder().decode(APIError.self, from: data)
-                // Only a 401 means the token itself is invalid.
-                if statusCode == 401, AppUserDefaults.authorizationToken != nil {
+                // Only a 401 means the token itself is invalid. But invalid MPIN also throws 401 error hence check before handling token expiry
+                if statusCode == 401,
+                   errorResponse.message == "Token has been invalidated. Please login again.",
+                   AppUserDefaults.authorizationToken != nil {
                     SessionManager.shared.handleAuthenticationFailure()
                 }
                 return APIResponse(data: nil, error: .authenticationFailed(errorResponse), statusCode: statusCode)
