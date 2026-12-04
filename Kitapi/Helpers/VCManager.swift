@@ -68,6 +68,7 @@ struct VCManager {
         return storyBoard.instantiateViewController(identifier: NewPasswordViewController.sbIdentifier) as? NewPasswordViewController
     }
     static func openViewAllChoresVC() -> AllChoresViewController? {
+        
         return kitapiTabStoryBoard.instantiateViewController(identifier: AllChoresViewController.sbIdentifier) as? AllChoresViewController
     }
     

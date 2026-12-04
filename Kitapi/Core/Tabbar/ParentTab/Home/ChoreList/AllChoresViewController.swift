@@ -294,3 +294,4 @@ extension AllChoresViewController {
         self.view.sendSubviewToBack(self.activityView)
     }
 }
+

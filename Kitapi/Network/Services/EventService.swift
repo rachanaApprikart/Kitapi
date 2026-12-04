@@ -21,7 +21,7 @@ enum EventServiceError: LocalizedError {
 
 @MainActor
 struct EventService: EventListing {
-    var client: any APIClientProtocol = APIClient()
+    var client: any APIClientProtocol = APIClient() 
 
     func request(filter: EventListFilter, page: Int) throws -> URLRequest {
         try client.request(for: EventEndpoint.list(filter: filter, page: page))

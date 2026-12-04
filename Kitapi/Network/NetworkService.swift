@@ -8,184 +8,196 @@
 import Foundation
 import UIKit
 
-class APIClient: APIClientProtocol {
-    var session: URLSession
-    var baseURL: String
-    var tokenProvider: () -> String?
-    var logger: (String) -> Void
-    private let authenticationFailureHandler: () -> Void
 
-    init(session: URLSession = .shared,
-         baseURL: String = BASE_URL,
-         tokenProvider: @escaping () -> String? = { AppUserDefaults.authorizationToken },
-         logger: @escaping (String) -> Void = { EventAPILog.write($0) },
-         authenticationFailureHandler: (() -> Void)? = nil) {
+
+class APIClient {
+    private let session: URLSession
+    private let baseURL: String
+    private let tokenProvider: @MainActor () -> String?
+    private let logger: @MainActor (String) -> Void
+    private let authenticationFailureHandler: @MainActor () -> Void
+
+    init(
+        session: URLSession = .shared,
+        baseURL: String = BASE_URL,
+        tokenProvider: @escaping @MainActor () -> String? = { AppUserDefaults.authorizationToken },
+        logger: @escaping @MainActor (String) -> Void = { EventAPILog.write($0) },
+        authenticationFailureHandler: @escaping @MainActor () -> Void = { SessionManager.shared.handleAuthenticationFailure() }
+    ) {
         self.session = session
         self.baseURL = baseURL
         self.tokenProvider = tokenProvider
         self.logger = logger
-        self.authenticationFailureHandler = authenticationFailureHandler ?? {
-            if AppUserDefaults.authorizationToken != nil {
-                SessionManager.shared.handleAuthenticationFailure()
-            }
+        self.authenticationFailureHandler = authenticationFailureHandler
+    }
+    
+    static func callAPIWithRawData<T: Decodable> (url: String, method: HTTPMethod = .get, body: Data? = nil, headers: [String: String] = [:], tokenScope: TokenScope = .parent)  async -> (APIResponse<T>) {
+        
+        guard let url = URL(string: url) else {
+            return APIResponse(data: nil, error: .invalidURL, statusCode: nil)
         }
-    }
-
-    nonisolated deinit {}
-
-    // MARK: - Endpoint API
-
-    func request(for endpoint: any APIEndpoint) throws -> URLRequest {
-        guard var components = URLComponents(string: baseURL + (try endpoint.path)) else { throw EventServiceError.invalidURL }
-        components.queryItems = endpoint.queryItems.isEmpty ? nil : endpoint.queryItems
-        guard let url = components.url, url.scheme == "https", url.host != nil else { throw EventServiceError.invalidURL }
-        guard let token = tokenProvider(), !token.isEmpty else { throw EventServiceError.signInRequired }
-        var request = URLRequest(url: url)
-        request.httpMethod = endpoint.method.rawValue
-        request.httpBody = try endpoint.body
-        request.timeoutInterval = 30
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("en", forHTTPHeaderField: "Accept-Language")
-        return request
-    }
-
-    func execute<Value: Decodable>(_ endpoint: any APIEndpoint, describeResult: ((Value) -> String)? = nil) async throws -> Value {
-        let context = "[EventAPI][\(UUID().uuidString.prefix(8))] \(endpoint.method.rawValue) \((try? endpoint.path) ?? "<invalid endpoint>")\(endpoint.logDetails)"
-        let start = ProcessInfo.processInfo.systemUptime
-        var status: Int?
-        logger("\(context) REQUEST")
-        do {
-            let request = try request(for: endpoint)
-            logger("\(context) URL \(request.url?.absoluteString ?? "<invalid>")")
-            let result: APIResponse<EventAPIEnvelope<Value>> = await performJSONRequest(
-                request,
-                acceptConflict: endpoint.acceptsConflictResponse,
-                forbiddenMeansAuthenticationFailure: false,
-                preserveDecodingErrors: true,
-                context: context
-            )
-            status = result.statusCode
-            if let error = result.error {
-                switch error {
-                case .invalidURL: throw EventServiceError.invalidURL
-                case .authenticationFailed: throw EventServiceError.signInRequired
-                case .apiError(let error): throw EventServiceError.server(error.message ?? endpoint.failureMessage)
-                case .requestFailed(let error): throw error
-                case .invalidResponse, .decodingFailed, .unknown: throw EventServiceError.invalidResponse
-                }
-            }
-            let acceptedConflict = endpoint.acceptsConflictResponse && status == 409
-            guard let envelope = result.data, envelope.success || acceptedConflict, let value = envelope.data else {
-                throw EventServiceError.server(result.data?.message ?? endpoint.failureMessage)
-            }
-            let description = describeResult?(value) ?? ""
-            logger("\(context) SUCCESS \(description.isEmpty ? "" : description + " ")durationMs=\(Int((ProcessInfo.processInfo.systemUptime - start) * 1000))")
-            return value
-        } catch {
-            let cancelled = error is CancellationError || (error as? URLError)?.code == .cancelled
-            logger("\(context) \(cancelled ? "CANCELLED" : "FAILED") status=\(status.map(String.init) ?? "none") durationMs=\(Int((ProcessInfo.processInfo.systemUptime - start) * 1000)) reason=\(EventAPILog.errorSummary(error))")
-            throw error
-        }
-    }
-
-    // MARK: - Existing JSON API (call sites remain compatible)
-
-    static func callAPIWithRawData<T: Decodable>(
-        url: String,
-        method: HTTPMethod = .get,
-        body: Data? = nil,
-        headers: [String: String] = [:],
-        tokenScope: TokenScope = .parent,
-        client: APIClient? = nil
-    ) async -> APIResponse<T> {
-        guard let url = URL(string: url) else { return APIResponse(data: nil, error: .invalidURL, statusCode: nil) }
-        let client = client ?? APIClient()
+        LogFile.debugMessage(debug: "URL--->", value: url)
         var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
-        request.httpBody = body
         request.allHTTPHeaderFields = headers
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        // Preserve the existing parent-token behavior for legacy call sites.
-        if let token = client.tokenProvider() { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-        return await client.performJSONRequest(request)
+        
+        if let body = body {
+            request.httpBody = body
+            print("Request Body:", String(data: body, encoding: .utf8) ?? "")
+        }
+        
+        if let tokenVal = AppUserDefaults.authorizationToken {
+            request.setValue("Bearer " + tokenVal, forHTTPHeaderField: "Authorization")
+            LogFile.debugMessage(debug: "token", value: tokenVal)
+        }
+        
+        //        switch tokenScope {
+        //            case .parent:
+        //                if let tokenVal = AppUserDefaults.authorizationToken {
+        //                    request.setValue("Bearer " + tokenVal, forHTTPHeaderField: "Authorization")
+        //                    LogFile.debugMessage(debug: " parent token", value: tokenVal)
+        //                }
+        //            case .child:
+        //                if let tokenVal = ChildSessionManager.shared.currentChildModeToken {
+        //                    request.setValue("Bearer " + tokenVal, forHTTPHeaderField: "Authorization")
+        //                    LogFile.debugMessage(debug: "child token", value: tokenVal)
+        //                }
+        //            case .none:
+        //                break
+        //            }
+        
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            
+            guard let httpResponse = response as? HTTPURLResponse else {
+                return APIResponse(data: nil, error: .invalidResponse, statusCode: nil)
+            }
+            LogFile.debugMessage(debug: "httpResponse", value: httpResponse)
+            let statusCode = httpResponse.statusCode
+            
+            if (200...299).contains(statusCode) {
+                let errorString = String(data: data, encoding: .utf8)
+                print("Backend Response:", errorString ?? "nil")
+                do {
+                    let decodedData = try JSONDecoder().decode(T.self, from: data)
+                    return APIResponse(data: decodedData, error: nil, statusCode: statusCode)
+                } catch let error {
+                    LogFile.debugMessage(debug: "Decodable issue --->", value: error)
+                    return APIResponse(data: nil, error: .decodingFailed, statusCode: statusCode)
+                }
+            } else if (statusCode == 401) || (statusCode == 403) {
+                let errorResponse = try JSONDecoder().decode(APIError.self, from: data)
+                // Only a 401 means the token itself is invalid. But invalid MPIN also throws 401 error hence check before handling token expiry
+                if statusCode == 401,
+                   errorResponse.message == "Token has been invalidated. Please login again.",
+                   AppUserDefaults.authorizationToken != nil {
+                    SessionManager.shared.handleAuthenticationFailure()
+                }
+                return APIResponse(data: nil, error: .authenticationFailed(errorResponse), statusCode: statusCode)
+                
+            } else {
+                // Try to decode the error response
+                do {
+                    let errorResponse = try JSONDecoder().decode(APIError.self, from: data)
+                    return APIResponse(data: nil, error: .apiError(errorResponse), statusCode: statusCode)
+                    
+                } catch {
+                    // If we can't decode the error, return a generic error
+                    let apiError = APIError(success: false, message: "Unknown API Error")
+                    return APIResponse(data: nil, error: .apiError(apiError), statusCode: statusCode)
+                }
+            }
+        } catch {
+            return APIResponse(data: nil, error: .requestFailed(error), statusCode: nil)
+        }
     }
-
-    // MARK: - Existing multipart API
-
+    
+    
+    // MARK: - Form Data Method
+    
+    
     static func callAPIWithFormData<T: Decodable>(
         url: String,
         method: HTTPMethod = .post,
         parameters: [String: Any],
-        headers: [String: String] = [:],
-        client: APIClient? = nil
-    ) async -> APIResponse<T> {
-        guard let url = URL(string: url) else { return APIResponse(data: nil, error: .invalidURL, statusCode: nil) }
-        let client = client ?? APIClient()
+        headers: [String: String] = [:]
+    ) async -> (APIResponse<T>) {
+        
+        guard let url = URL(string: url) else {
+            return APIResponse(data: nil, error: .invalidURL, statusCode: nil)
+        }
+        
+        LogFile.debugMessage(debug: "URL--->", value: url)
+        LogFile.debugMessage(debug: "Parameters--->", value: parameters)
+        
+        // Create boundary
         let boundary = "Boundary-\(UUID().uuidString)"
+        
+        // Create request
         var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        for (key, value) in headers { request.setValue(value, forHTTPHeaderField: key) }
-        request.httpBody = createFormDataBody(parameters: parameters, boundary: boundary)
-        if let token = client.tokenProvider() { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-        return await client.performJSONRequest(request, fallbackError: { "Server Error: \($0)" })
-    }
-
-    // MARK: - Shared transport and response decoding
-
-    private func performJSONRequest<T: Decodable>(
-        _ request: URLRequest,
-        acceptConflict: Bool = false,
-        forbiddenMeansAuthenticationFailure: Bool = true,
-        preserveDecodingErrors: Bool = false,
-        context: String? = nil,
-        fallbackError: (Int) -> String = { _ in "Unknown API Error" }
-    ) async -> APIResponse<T> {
-        let logContext = context ?? "[API][\(UUID().uuidString.prefix(8))] \(request.httpMethod ?? "GET") \(request.url?.path ?? "<invalid>")"
-        if context == nil {
-            logger("\(logContext) REQUEST URL \(request.url?.absoluteString ?? "<invalid>")")
-            #if DEBUG
-            // Multipart bodies may contain binary data. Never dump them or authorization headers.
-            if request.value(forHTTPHeaderField: "Content-Type") == "application/json", let body = request.httpBody {
-                logger("\(logContext) REQUEST BODY\n\(EventAPILog.responseBody(body))")
-            }
-            #endif
+        
+        for (key, value) in headers {
+            request.setValue(value, forHTTPHeaderField: key)
         }
+        
+        request.httpBody = self.createFormDataBody(parameters: parameters, boundary: boundary)
+        
+        if let tokenVal = AppUserDefaults.authorizationToken {
+            request.setValue("Bearer " + tokenVal, forHTTPHeaderField: "Authorization")
+            LogFile.debugMessage(debug: "token", value: tokenVal)
+        }
+        
+        LogFile.debugMessage(debug: "Request Body:", value: String(data: request.httpBody ?? Data(), encoding: .utf8) ?? "")
+        
         do {
-            let (data, response) = try await session.data(for: request)
-            try Task.checkCancellation()
-            guard let http = response as? HTTPURLResponse else {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            
+            guard let httpResponse = response as? HTTPURLResponse else {
                 return APIResponse(data: nil, error: .invalidResponse, statusCode: nil)
             }
-            let status = http.statusCode
-            logger("\(logContext) RESPONSE status=\(status) bytes=\(data.count)")
-            #if DEBUG
-            logger("\(logContext) RESPONSE BODY\n\(EventAPILog.responseBody(data))")
-            #endif
-            if (200...299).contains(status) || (acceptConflict && status == 409) {
+            
+            LogFile.debugMessage(debug: "httpResponse", value: httpResponse)
+            LogFile.debugMessage(debug: "Response Data", value: String(data: data, encoding: .utf8) ?? "")
+            
+            let statusCode = httpResponse.statusCode
+            
+            if (200...299).contains(statusCode) {
                 do {
-                    return APIResponse(data: try JSONDecoder().decode(T.self, from: data), error: nil, statusCode: status)
-                } catch {
-                    logger("\(logContext) FAILED decoding=\(EventAPILog.errorSummary(error))")
-                    return APIResponse(data: nil, error: preserveDecodingErrors ? .requestFailed(error) : .decodingFailed, statusCode: status)
+                    let decodedData = try JSONDecoder().decode(T.self, from: data)
+                    return APIResponse(data: decodedData, error: nil, statusCode: statusCode)
+                } catch let error {
+                    LogFile.debugMessage(debug: "Decoding Error --->", value: error)
+                    return APIResponse(data: nil, error: .decodingFailed, statusCode: statusCode)
                 }
             }
-            let error = (try? JSONDecoder().decode(APIError.self, from: data)) ?? APIError(success: false, message: fallbackError(status))
-            if status == 401 || (status == 403 && forbiddenMeansAuthenticationFailure) {
-                authenticationFailureHandler()
-                return APIResponse(data: nil, error: .authenticationFailed(error), statusCode: status)
+            else if (statusCode == 401) || (statusCode == 403) {
+                let errorResponse = try JSONDecoder().decode(APIError.self, from: data)
+                // Only a 401 means the token itself is invalid.
+                if statusCode == 401, AppUserDefaults.authorizationToken != nil {
+                    SessionManager.shared.handleAuthenticationFailure()
+                }
+                return APIResponse(data: nil, error: .authenticationFailed(errorResponse), statusCode: statusCode)
+            } else {
+                // Try to decode error response
+                do {
+                    let errorResponse = try JSONDecoder().decode(APIError.self, from: data)
+                    LogFile.debugMessage(debug: "erroeRespnse", value: errorResponse)
+                    return APIResponse(data: nil, error: .apiError(errorResponse), statusCode: statusCode)
+                } catch {
+                    let apiError = APIError(success: false, message: "Server Error: \(statusCode)")
+                    return APIResponse(data: nil, error: .apiError(apiError), statusCode: statusCode)
+                }
             }
-            return APIResponse(data: nil, error: .apiError(error), statusCode: status)
         } catch {
-            logger("\(logContext) FAILED reason=\(EventAPILog.errorSummary(error))")
+            LogFile.debugMessage(debug: "Network Error --->", value: error)
             return APIResponse(data: nil, error: .requestFailed(error), statusCode: nil)
         }
     }
-
+    
     //Modified on 28 may
     
     // MARK: - Helper: Create Form Data Body
@@ -228,6 +240,53 @@ class APIClient: APIClientProtocol {
         
         body.append("--\(boundary)--\r\n")
         return body
+    }
+}
+
+extension APIClient: APIClientProtocol {
+    @MainActor
+    func request(for endpoint: any APIEndpoint) throws -> URLRequest {
+        guard var components = URLComponents(string: baseURL),
+              components.scheme == "https", components.host != nil else {
+            throw EventServiceError.invalidURL
+        }
+        components.path = try endpoint.path
+        components.queryItems = endpoint.queryItems.isEmpty ? nil : endpoint.queryItems
+        guard let url = components.url else { throw EventServiceError.invalidURL }
+        guard let token = tokenProvider(), !token.isEmpty else { throw EventServiceError.signInRequired }
+
+        var request = URLRequest(url: url, timeoutInterval: 30)
+        request.httpMethod = endpoint.method.rawValue
+        request.httpBody = try endpoint.body
+        request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("en", forHTTPHeaderField: "Accept-Language")
+        return request
+    }
+
+    @MainActor
+    func execute<Value: Decodable>(
+        _ endpoint: any APIEndpoint,
+        describeResult: ((Value) -> String)? = nil
+    ) async throws -> Value {
+        let request = try request(for: endpoint)
+        logger("REQUEST method=\(endpoint.method.rawValue) path=\(try endpoint.path)\(endpoint.logDetails)")
+        let (data, response) = try await session.data(for: request)
+        guard let response = response as? HTTPURLResponse else { throw EventServiceError.invalidResponse }
+        logger("RESPONSE status=\(response.statusCode) body=\(EventAPILog.responseBody(data))")
+        if response.statusCode == 401 {
+            authenticationFailureHandler()
+            throw EventServiceError.signInRequired
+        }
+        guard (200...299).contains(response.statusCode)
+                || (response.statusCode == 409 && endpoint.acceptsConflictResponse) else {
+            let error = try? JSONDecoder().decode(APIError.self, from: data)
+            throw EventServiceError.server(error?.message ?? endpoint.failureMessage)
+        }
+        let value = try JSONDecoder().decode(Value.self, from: data)
+        if let describeResult { logger(describeResult(value)) }
+        return value
     }
 }
 
