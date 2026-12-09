@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import DropDown
 
 class AllChoresViewController: UIViewController {
     
@@ -14,11 +15,21 @@ class AllChoresViewController: UIViewController {
     @IBOutlet weak var activityIndicatorView: UIActivityIndicatorView!
     
     @IBOutlet weak var headerView: UIView!
+    @IBOutlet weak var monthButton: UIButton!
+    @IBOutlet weak var yearButton: UIButton!
+    
     @IBOutlet weak var choreTitleLabel: UILabel!
-    
     @IBOutlet weak var backButton: UIButton!
-    
     @IBOutlet weak var allChoresCV: UICollectionView!
+    
+    private let monthDropDown = DropDown()
+    private let yearDropDown = DropDown()
+
+    private let months = Calendar.current.monthSymbols
+    private let startYear = 2026
+
+    private var selectedMonth = Calendar.current.component(.month, from: Date())
+    private var selectedYear = Calendar.current.component(.year, from: Date())
     
     private let allChoresViewModel = AllChoreViewModel()
     private var selectedIndexPath: IndexPath? = IndexPath(item: 0, section: 0)
@@ -41,6 +52,14 @@ class AllChoresViewController: UIViewController {
         self.navigationController?.popToRootViewController(animated: true)
     }
     
+    @IBAction func monthAction(_ sender: UIButton) {
+        self.monthDropDown.show()
+    }
+    
+    @IBAction func yearAction(_ sender: UIButton) {
+        self.yearDropDown.show()
+    }
+    
     private func fetchChoresForSelectedChild() {
         
         guard let childId = ChildManager.shared.selectedChild?.id else {
@@ -49,6 +68,21 @@ class AllChoresViewController: UIViewController {
         
         Task {
             await self.allChoresViewModel.fetchAllChores(childId: childId)
+        }
+    }
+    
+    private func fetchChoresWithDateFilter() {
+
+        guard let childId = ChildManager.shared.selectedChild?.id else {
+            return
+        }
+
+        Task {
+            await self.allChoresViewModel.changeDateFilter(
+                month: self.selectedMonth,
+                year: self.selectedYear,
+                childId: childId
+            )
         }
     }
     
@@ -190,25 +224,15 @@ extension AllChoresViewController: UICollectionViewDataSource , UICollectionView
     }
 }
 
-extension ChoreStatus {
 
-    var title: String {
-        switch self {
-        case .all:       return "All"
-        case .upcoming:  return "Upcoming"
-        case .pending:   return "Pending"
-        case .completed: return "Completed"
-        case .rejected:  return "Rejected"
-        case .overdue:   return "Overdue"
-        }
-    }
-}
 
 extension AllChoresViewController {
     
     private func setAllChoresVCUI() {
         
         self.setChoreListCV()
+        self.setDateDropdowns()
+        
         self.appBGView.setGradientBackground()
         
         self.choreTitleLabel.textColor = .headerLabekColor
@@ -216,6 +240,18 @@ extension AllChoresViewController {
         self.choreTitleLabel.numberOfLines = 1
         self.choreTitleLabel.font = UIFont(name: Fonts.urbanistBold, size: 24)
         self.choreTitleLabel.text = "Chores"
+        
+        self.monthButton.layer.cornerRadius = 15
+        self.monthButton.titleLabel?.font = UIFont(name: Fonts.urbanistRegular, size: 14)
+        self.monthButton.setTitleColor(.buttonTitleColor, for: .normal)
+        self.monthButton.layer.borderWidth = 1
+        self.monthButton.layer.borderColor = UIColor.buttonBorderColor.cgColor
+        
+        self.yearButton.layer.cornerRadius = 15
+        self.yearButton.titleLabel?.font = UIFont(name: Fonts.urbanistRegular, size: 14)
+        self.yearButton.setTitleColor(.buttonTitleColor, for: .normal)
+        self.yearButton.layer.borderWidth = 1
+        self.yearButton.layer.borderColor = UIColor.buttonBorderColor.cgColor
     }
     
     private func setChoreListCV() {
@@ -229,6 +265,49 @@ extension AllChoresViewController {
         
         self.allChoresCV.collectionViewLayout = self.makeLayout()
     }
+    
+    private func setDateDropdowns() {
+        
+        let currentYear = Calendar.current.component(.year, from: Date())
+        
+        // MARK: Month Dropdown
+        
+        self.monthDropDown.anchorView = monthButton
+        self.monthDropDown.dataSource = months
+        self.monthDropDown.direction = .bottom
+        
+        self.monthButton.setTitle(months[selectedMonth - 1], for: .normal)
+        
+        self.monthDropDown.selectionAction = { [weak self] index, item in
+            
+            guard let self = self else { return }
+            
+            self.selectedMonth = index + 1
+            self.monthButton.setTitle(item, for: .normal)
+            
+            self.fetchChoresWithDateFilter()
+        }
+        
+        // MARK: Year Dropdown
+        
+        self.yearDropDown.anchorView = yearButton
+        self.yearDropDown.dataSource = Array(startYear...max(startYear, currentYear)).map { "\($0)" }
+        self.yearDropDown.direction = .bottom
+        
+        self.yearButton.setTitle("\(selectedYear)", for: .normal)
+        
+        self.yearDropDown.selectionAction = { [weak self] index, item in
+            
+            guard let self = self,
+                  let year = Int(item) else { return }
+            
+            self.selectedYear = year
+            self.yearButton.setTitle(item, for: .normal)
+            
+            self.fetchChoresWithDateFilter()
+        }
+    }
+    
     
     private func makeLayout() -> UICollectionViewLayout {
         
@@ -292,5 +371,18 @@ extension AllChoresViewController {
         self.activityView.isHidden = true
         self.activityIndicatorView.stopAnimating()
         self.view.sendSubviewToBack(self.activityView)
+    }
+}
+extension ChoreStatus {
+
+    var title: String {
+        switch self {
+        case .all:       return "All"
+        case .upcoming:  return "Upcoming"
+        case .pending:   return "Pending"
+        case .completed: return "Completed"
+        case .rejected:  return "Rejected"
+        case .overdue:   return "Overdue"
+        }
     }
 }

@@ -44,7 +44,9 @@ struct ChoreService {
             "limit": request.limit,
             "status": request.status.rawValue,
             "childId": request.childId,
-            "sortOrder": request.sortOrder
+            "sortOrder": request.sortOrder,
+            "month": request.month ?? "",
+            "year": request.year ?? ""
         ]
         
         url = url.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""

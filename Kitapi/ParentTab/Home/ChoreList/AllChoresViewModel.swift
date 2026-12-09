@@ -34,13 +34,38 @@ class AllChoreViewModel {
     
     private var currentChildId: String?
     
+    private(set) var selectedMonth = Calendar.current.component(.month, from: Date())
+    private(set) var selectedYear = Calendar.current.component(.year, from: Date())
+    
     private var hasMorePages: Bool {
         currentPage < totalPages
     }
     
-    // MARK: - Filters
-    
     var selectedStatus: ChoreStatus = .all
+    
+    // MARK: - Change Date Filter
+
+    func changeDateFilter(month: Int, year: Int, childId: String) async {
+
+        self.selectedMonth = month
+        self.selectedYear = year
+        
+        //Whenever month or year is changed Fetch page 1 using the newly selected filters
+
+        await fetchAllChores(childId: childId)
+    }
+    
+    // MARK: - Change Status
+    
+    func changeStatus(_ status: ChoreStatus, childId: String) async {
+        
+        guard selectedStatus != status else { return }
+        selectedStatus = status
+        
+        //When status is changed fetch page 1 using the selected status, month and year.
+        await fetchAllChores(childId: childId)
+    }
+    
     
     // MARK: - Fetch All Chores
     
@@ -49,10 +74,10 @@ class AllChoreViewModel {
         guard !isLoading, !isLoadingMore else { return }
         
         // Reset pagination for initial request
-        currentChildId = childId
-        currentPage = 1
-        totalPages = 1
-        chores.removeAll()
+        self.currentChildId = childId
+        self.currentPage = 1
+        self.totalPages = 1
+        self.chores.removeAll()
         
         await fetchChores(childId: childId, page: 1, isFirstPage: true)
     }
@@ -105,7 +130,9 @@ class AllChoreViewModel {
             limit: "\(pageLimit)",
             status: selectedStatus,
             childId: childId,
-            sortOrder: "ASC"
+            sortOrder: "ASC",
+            month: "\(self.selectedMonth)",
+            year: "\(self.selectedYear)"
         )
         
         do {
@@ -218,17 +245,7 @@ class AllChoreViewModel {
         }
     }
     
-    // MARK: - Change Status
-    
-    func changeStatus(_ status: ChoreStatus, childId: String) async {
-        
-        guard selectedStatus != status else { return }
-        
-        selectedStatus = status
-        
-        await fetchAllChores(childId: childId)
-    }
-    
+
     // MARK: - Reset Pagination
     
     func resetPagination() {
