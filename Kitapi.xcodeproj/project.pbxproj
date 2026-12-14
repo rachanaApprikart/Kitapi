@@ -156,6 +156,8 @@
 		18640C4630223335009675DF /* MPINView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18640C4530223335009675DF /* MPINView.swift */; };
 		186428412FC4284F00602DAE /* PersistentHeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 186428402FC4284F00602DAE /* PersistentHeaderView.xib */; };
 		186428432FC4289900602DAE /* PersistentHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 186428422FC4289900602DAE /* PersistentHeaderView.swift */; };
+		1864BB7930CFA0D200732621 /* NoChoresCVCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1864BB7730CFA0D200732621 /* NoChoresCVCell.swift */; };
+		1864BB7A30CFA0D200732621 /* NoChoresCVCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1864BB7830CFA0D200732621 /* NoChoresCVCell.xib */; };
 		1865DDE1303C91A400FCFE9B /* CreateGoalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1865DDE0303C91A400FCFE9B /* CreateGoalViewController.swift */; };
 		186687CA2F7E79FE00479EF1 /* SignUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 186687C92F7E79FE00479EF1 /* SignUpViewController.swift */; };
 		1866AC3430AC39B200F8D19B /* ChoreStatusCVCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1866AC3230AC39B200F8D19B /* ChoreStatusCVCell.swift */; };
@@ -354,6 +356,8 @@
 		18640C4530223335009675DF /* MPINView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MPINView.swift; sourceTree = "<group>"; };
 		186428402FC4284F00602DAE /* PersistentHeaderView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PersistentHeaderView.xib; sourceTree = "<group>"; };
 		186428422FC4289900602DAE /* PersistentHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentHeaderView.swift; sourceTree = "<group>"; };
+		1864BB7730CFA0D200732621 /* NoChoresCVCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoChoresCVCell.swift; sourceTree = "<group>"; };
+		1864BB7830CFA0D200732621 /* NoChoresCVCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NoChoresCVCell.xib; sourceTree = "<group>"; };
 		1865DDE0303C91A400FCFE9B /* CreateGoalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateGoalViewController.swift; sourceTree = "<group>"; };
 		186687C92F7E79FE00479EF1 /* SignUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewController.swift; sourceTree = "<group>"; };
 		1866AC3230AC39B200F8D19B /* ChoreStatusCVCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoreStatusCVCell.swift; sourceTree = "<group>"; };
@@ -942,6 +946,15 @@
 			path = MPIN;
 			sourceTree = "<group>";
 		};
+		1864BB7630CFA09500732621 /* NoChoresCVCell */ = {
+			isa = PBXGroup;
+			children = (
+				1864BB7730CFA0D200732621 /* NoChoresCVCell.swift */,
+				1864BB7830CFA0D200732621 /* NoChoresCVCell.xib */,
+			);
+			path = NoChoresCVCell;
+			sourceTree = "<group>";
+		};
 		1865DDDE303C913C00FCFE9B /* GoalList */ = {
 			isa = PBXGroup;
 			children = (
@@ -1116,6 +1129,7 @@
 		18C694662EFAB099001F8440 /* CVCells */ = {
 			isa = PBXGroup;
 			children = (
+				1864BB7630CFA09500732621 /* NoChoresCVCell */,
 				1866AC3130AC397A00F8D19B /* ChoreStatus */,
 				18468217304D410D009EF05B /* GamesCV */,
 				183584A730441FBC0040B76E /* MilestoneCell */,
@@ -1337,6 +1351,7 @@
 				1846821D304D4B37009EF05B /* BalsamiqSans-Bold.ttf in Resources */,
 				18E4F43F2EF7D4DC003A103F /* Assets.xcassets in Resources */,
 				186428412FC4284F00602DAE /* PersistentHeaderView.xib in Resources */,
+				1864BB7A30CFA0D200732621 /* NoChoresCVCell.xib in Resources */,
 				186E5E742FFD329000C481DC /* SelectDateCVCell.xib in Resources */,
 				18E4F43D2EF7D4DA003A103F /* Main.storyboard in Resources */,
 			);
@@ -1526,6 +1541,7 @@
 				187B3E6F2F9A134A000E5174 /* LoginService.swift in Sources */,
 				1846821A304D4171009EF05B /* GamesCVCell.swift in Sources */,
 				184D0754304AD243006EA830 /* ChildHeaderView.swift in Sources */,
+				1864BB7930CFA0D200732621 /* NoChoresCVCell.swift in Sources */,
 				183EA3DD2EF84E42003A9ABF /* SceneDelegate.swift in Sources */,
 				186283D82FAB3B0200BB07DF /* ChildrenService.swift in Sources */,
 				1846821F304D5C92009EF05B /* ChildManager.swift in Sources */,

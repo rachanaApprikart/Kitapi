@@ -129,7 +129,7 @@ extension AllChoresViewController: UICollectionViewDataSource , UICollectionView
             return self.choreStatuses.count
             
         case 1:
-            return self.allChoresViewModel.chores.count
+            return self.allChoresViewModel.chores.isEmpty ? 1 : self.allChoresViewModel.chores.count
             
         default:
             return 0
@@ -153,7 +153,15 @@ extension AllChoresViewController: UICollectionViewDataSource , UICollectionView
             return cell
             
         case 1:
-            
+
+            if allChoresViewModel.chores.isEmpty {
+
+                guard let noChoresCell = collectionView.dequeueReusableCell(withReuseIdentifier: NoChoresCVCell.reUseIdentifier, for: indexPath) as? NoChoresCVCell else {
+                    return UICollectionViewCell()
+                }
+                return noChoresCell
+            }
+
             guard let listCVCell = collectionView.dequeueReusableCell(withReuseIdentifier: ChoreListCVCell.reUseIdentifier, for: indexPath) as? ChoreListCVCell else {
                 return UICollectionViewCell()
             }
@@ -196,11 +204,8 @@ extension AllChoresViewController: UICollectionViewDataSource , UICollectionView
         }
     }
     
-    func collectionView(
-        _ collectionView: UICollectionView,
-        willDisplay cell: UICollectionViewCell,
-        forItemAt indexPath: IndexPath
-    ) {
+    func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell,
+        forItemAt indexPath: IndexPath) {
         
         // Pagination only for chore list section
         guard indexPath.section == 1 else { return }
@@ -224,7 +229,7 @@ extension AllChoresViewController: UICollectionViewDataSource , UICollectionView
     }
 }
 
-
+//MARK: UI
 
 extension AllChoresViewController {
     
@@ -262,6 +267,7 @@ extension AllChoresViewController {
 
         self.allChoresCV.register(ChoreListCVCell.nibFile, forCellWithReuseIdentifier: ChoreListCVCell.reUseIdentifier)
         self.allChoresCV.register(ChoreStatusCVCell.nibFile, forCellWithReuseIdentifier: ChoreStatusCVCell.reUseIdentifier)
+        self.allChoresCV.register(NoChoresCVCell.nibFile, forCellWithReuseIdentifier: NoChoresCVCell.reUseIdentifier)
         
         self.allChoresCV.collectionViewLayout = self.makeLayout()
     }
@@ -320,8 +326,8 @@ extension AllChoresViewController {
                 return self.makeHorizontalSection()
                 
             case 1:
-                return self.makeVerticalSection()
-                
+                return self.allChoresViewModel.chores.isEmpty ? self.makeVerticalSectionForNoChores() : self.makeVerticalSection()
+
             default:
                 return nil
             }
@@ -360,7 +366,18 @@ extension AllChoresViewController {
         return section
     }
 
-    
+    private func makeVerticalSectionForNoChores() -> NSCollectionLayoutSection {
+
+        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
+        let item = NSCollectionLayoutItem(layoutSize: itemSize)
+
+        let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
+
+        let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize,subitems: [item])
+        let section = NSCollectionLayoutSection(group: group)
+        return section
+    }
+
     private func showActivityIndicator() {
         self.activityView.isHidden = false
         self.activityIndicatorView.startAnimating()
