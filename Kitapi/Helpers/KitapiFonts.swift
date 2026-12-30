@@ -19,4 +19,5 @@ struct Fonts {
     static let urbanistLight: String = "Urbanist-Light"
     static let bagelFatOne: String = "BagelFatOne-Regular"
     static let balsamiqSansBold: String = "BalsamiqSans-Bold.ttf"
+    static let balooExtraBold: String = "Baloo2-ExtraBold.ttf"
 }

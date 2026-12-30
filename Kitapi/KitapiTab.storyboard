@@ -3394,9 +3394,23 @@
                                 </constraints>
                             </view>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="3ch-4Q-xAI">
-                                <rect key="frame" x="0.0" y="129" width="393" height="689"/>
+                                <rect key="frame" x="0.0" y="181" width="393" height="637"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="rYn-zl-iXS">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="rVb-ry-7Fw">
+                                <rect key="frame" x="0.0" y="129" width="393" height="52"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="52" id="8qg-Y0-KgS"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="7ZV-kO-fqo">
                                     <size key="itemSize" width="128" height="128"/>
                                     <size key="headerReferenceSize" width="0.0" height="0.0"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
@@ -3410,18 +3424,21 @@
                         <constraints>
                             <constraint firstItem="gTx-gg-KGQ" firstAttribute="trailing" secondItem="FUh-r1-fPu" secondAttribute="trailing" id="1Xz-uQ-Qdh"/>
                             <constraint firstItem="w7a-Ta-6cp" firstAttribute="top" secondItem="Vol-pb-8TR" secondAttribute="top" id="1hv-Rb-vSd"/>
-                            <constraint firstItem="gTx-gg-KGQ" firstAttribute="trailing" secondItem="paK-A8-Tgd" secondAttribute="trailing" id="BUd-LR-uXT"/>
-                            <constraint firstItem="paK-A8-Tgd" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="DXW-sz-z8o"/>
+                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="9ts-Dz-Ya8"/>
+                            <constraint firstItem="rVb-ry-7Fw" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="C6C-hw-EQ0"/>
+                            <constraint firstItem="paK-A8-Tgd" firstAttribute="top" secondItem="rVb-ry-7Fw" secondAttribute="bottom" id="Fvi-cP-5jX"/>
                             <constraint firstItem="w7a-Ta-6cp" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="RqA-fv-8Qp"/>
-                            <constraint firstItem="paK-A8-Tgd" firstAttribute="top" secondItem="FUh-r1-fPu" secondAttribute="bottom" constant="52" id="VAi-2L-cAN"/>
-                            <constraint firstItem="gTx-gg-KGQ" firstAttribute="bottom" secondItem="paK-A8-Tgd" secondAttribute="bottom" id="Y5c-dT-UFl"/>
+                            <constraint firstItem="rVb-ry-7Fw" firstAttribute="top" secondItem="FUh-r1-fPu" secondAttribute="bottom" id="TuE-0N-q5k"/>
                             <constraint firstAttribute="bottom" secondItem="w7a-Ta-6cp" secondAttribute="bottom" id="ZEl-Zk-n8d"/>
-                            <constraint firstItem="gTx-gg-KGQ" firstAttribute="bottom" secondItem="3ch-4Q-xAI" secondAttribute="bottom" id="d2S-fc-3HP"/>
-                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="jUR-GF-hMB"/>
+                            <constraint firstItem="paK-A8-Tgd" firstAttribute="bottom" secondItem="gTx-gg-KGQ" secondAttribute="bottom" id="dYi-xG-7EE"/>
+                            <constraint firstItem="paK-A8-Tgd" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="eRa-0X-rIL"/>
+                            <constraint firstItem="gTx-gg-KGQ" firstAttribute="trailing" secondItem="rVb-ry-7Fw" secondAttribute="trailing" id="ej1-sr-Kuy"/>
+                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="top" secondItem="rVb-ry-7Fw" secondAttribute="bottom" id="nJX-U2-3h7"/>
+                            <constraint firstItem="paK-A8-Tgd" firstAttribute="trailing" secondItem="gTx-gg-KGQ" secondAttribute="trailing" id="oWs-bh-kv0"/>
+                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="bottom" secondItem="gTx-gg-KGQ" secondAttribute="bottom" id="qHr-tB-zqR"/>
+                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="trailing" secondItem="gTx-gg-KGQ" secondAttribute="trailing" id="qSw-6U-g0k"/>
                             <constraint firstItem="FUh-r1-fPu" firstAttribute="top" secondItem="gTx-gg-KGQ" secondAttribute="top" id="rLJ-Ol-8XT"/>
-                            <constraint firstItem="3ch-4Q-xAI" firstAttribute="top" secondItem="FUh-r1-fPu" secondAttribute="bottom" id="tkN-p3-rPf"/>
                             <constraint firstItem="w7a-Ta-6cp" firstAttribute="trailing" secondItem="gTx-gg-KGQ" secondAttribute="trailing" id="utd-yf-fop"/>
-                            <constraint firstItem="gTx-gg-KGQ" firstAttribute="trailing" secondItem="3ch-4Q-xAI" secondAttribute="trailing" id="zBY-qL-8AO"/>
                             <constraint firstItem="FUh-r1-fPu" firstAttribute="leading" secondItem="gTx-gg-KGQ" secondAttribute="leading" id="zxK-K4-Q94"/>
                         </constraints>
                     </view>
@@ -3434,12 +3451,13 @@
                         <outlet property="choreTitleLabel" destination="DXl-qB-Ml0" id="939-kr-XqJ"/>
                         <outlet property="headerView" destination="FUh-r1-fPu" id="27E-yy-ehC"/>
                         <outlet property="monthButton" destination="yXG-9a-gom" id="sqW-6a-riP"/>
+                        <outlet property="statusCV" destination="rVb-ry-7Fw" id="J0W-T6-zne"/>
                         <outlet property="yearButton" destination="Wor-PF-uDx" id="FGI-ai-WE9"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="a71-1c-Ath" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4831" y="-1027"/>
+            <point key="canvasLocation" x="4829.7709923664124" y="-1027.4647887323945"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="FUB-DX-pVV">

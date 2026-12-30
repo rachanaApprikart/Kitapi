@@ -31,6 +31,9 @@
 		1831B6422F83927400C89E68 /* OTPInputView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1831B6412F83927400C89E68 /* OTPInputView.xib */; };
 		1831B6442F839B6E00C89E68 /* OTPTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1831B6432F839B6E00C89E68 /* OTPTextField.swift */; };
 		1831B6462F83A51B00C89E68 /* VerifyOTPViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1831B6452F83A51B00C89E68 /* VerifyOTPViewController.swift */; };
+		1832760E30E4D27D0055927D /* ChoresOverviewVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1832760D30E4D27D0055927D /* ChoresOverviewVC.swift */; };
+		1832761030E4D2B20055927D /* GoalsOverviewVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1832760F30E4D2B20055927D /* GoalsOverviewVC.swift */; };
+		1832761430E4F6A40055927D /* Baloo2-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1832761330E4F6A30055927D /* Baloo2-ExtraBold.ttf */; };
 		183584A63043ECDF0040B76E /* AvailableChores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183584A53043ECDF0040B76E /* AvailableChores.swift */; };
 		183584AA3044202D0040B76E /* MilestoneCVCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183584A83044202D0040B76E /* MilestoneCVCell.swift */; };
 		183584AB3044202D0040B76E /* MilestoneCVCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 183584A93044202D0040B76E /* MilestoneCVCell.xib */; };
@@ -233,6 +236,9 @@
 		1831B6412F83927400C89E68 /* OTPInputView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OTPInputView.xib; sourceTree = "<group>"; };
 		1831B6432F839B6E00C89E68 /* OTPTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPTextField.swift; sourceTree = "<group>"; };
 		1831B6452F83A51B00C89E68 /* VerifyOTPViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerifyOTPViewController.swift; sourceTree = "<group>"; };
+		1832760D30E4D27D0055927D /* ChoresOverviewVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoresOverviewVC.swift; sourceTree = "<group>"; };
+		1832760F30E4D2B20055927D /* GoalsOverviewVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsOverviewVC.swift; sourceTree = "<group>"; };
+		1832761330E4F6A30055927D /* Baloo2-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Baloo2-ExtraBold.ttf"; sourceTree = "<group>"; };
 		183584A53043ECDF0040B76E /* AvailableChores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvailableChores.swift; sourceTree = "<group>"; };
 		183584A83044202D0040B76E /* MilestoneCVCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneCVCell.swift; sourceTree = "<group>"; };
 		183584A93044202D0040B76E /* MilestoneCVCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MilestoneCVCell.xib; sourceTree = "<group>"; };
@@ -571,6 +577,8 @@
 			isa = PBXGroup;
 			children = (
 				1842D887304AA90A003612F3 /* OverviewViewController.swift */,
+				1832760D30E4D27D0055927D /* ChoresOverviewVC.swift */,
+				1832760F30E4D2B20055927D /* GoalsOverviewVC.swift */,
 			);
 			path = Overview;
 			sourceTree = "<group>";
@@ -1172,6 +1180,7 @@
 				18BA58C22F7A54F700EDE5C6 /* Urbanist-Regular.ttf */,
 				18BA58BE2F7A54D500EDE5C6 /* Urbanist-Light.ttf */,
 				1846821C304D4B37009EF05B /* BalsamiqSans-Bold.ttf */,
+				1832761330E4F6A30055927D /* Baloo2-ExtraBold.ttf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -1312,6 +1321,7 @@
 				184C06082FCC68F8009146DE /* ChildListTVCell.xib in Resources */,
 				18BA58B72F7A4E3700EDE5C6 /* 4.mp4 in Resources */,
 				18BA58C12F7A54E600EDE5C6 /* Urbanist-Medium.ttf in Resources */,
+				1832761430E4F6A40055927D /* Baloo2-ExtraBold.ttf in Resources */,
 				18BA58B52F7A4E2700EDE5C6 /* 3.mp4 in Resources */,
 				185F8049303B67890043FD37 /* ChoreAnalyticsCVCell.xib in Resources */,
 				185B66782FF5667E00346CE4 /* CurrentSelectionCVCell.xib in Resources */,
@@ -1441,6 +1451,7 @@
 				182EB9952F8638440093A900 /* ResetPasswordViewController.swift in Sources */,
 				185A85332F8E080100A4D4B9 /* AppUserDefaults.swift in Sources */,
 				18390DC03020C58000EA12EE /* MPINViewController.swift in Sources */,
+				1832761030E4D2B20055927D /* GoalsOverviewVC.swift in Sources */,
 				1857E1122FB71FA200E63CD0 /* AvatarPickerViewController.swift in Sources */,
 				1831098A2F7B9C1500D5A4E5 /* KitapiFonts.swift in Sources */,
 				1842D888304AA90A003612F3 /* OverviewViewController.swift in Sources */,
@@ -1475,6 +1486,7 @@
 				185A852C2F8E026E00A4D4B9 /* NetworkService.swift in Sources */,
 				1846FFAB3045709500B8CC47 /* GoalDetailViewModel.swift in Sources */,
 				186B595B304C62A100D79CC7 /* GameService.swift in Sources */,
+				1832760E30E4D27D0055927D /* ChoresOverviewVC.swift in Sources */,
 				18073F3B2FA376D800AF3134 /* KitapiTabViewController.swift in Sources */,
 				185F0FCD3008BBCD0088C469 /* EditDatesCVCell.swift in Sources */,
 				185B66772FF5667E00346CE4 /* CurrentSelectionCVCell.swift in Sources */,

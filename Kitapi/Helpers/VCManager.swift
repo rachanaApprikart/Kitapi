@@ -175,4 +175,12 @@ struct VCManager {
     static func openQuitGameVC() -> QuitGameViewController? {
         return childTabStoryBoard.instantiateViewController(identifier: QuitGameViewController.sbIdentifier) as? QuitGameViewController
     }
+    
+    static func openChoresOverviewVC() -> ChoresOverviewVC? {
+        return childTabStoryBoard.instantiateViewController(identifier: ChoresOverviewVC.sbIdentifier) as? ChoresOverviewVC
+    }
+    
+    static func openGoalsOverviewVC() -> GoalsOverviewVC? {
+        return childTabStoryBoard.instantiateViewController(identifier: GoalsOverviewVC.sbIdentifier) as? GoalsOverviewVC
+    }
 }

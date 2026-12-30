@@ -9,17 +9,13 @@ import Foundation
 
 class AllChoreViewModel {
     
-    
-    // MARK: - Callbacks
-    
     var onLoadingChanged: ((Bool) -> Void)?
     var onLoadingMoreChanged: ((Bool) -> Void)?
     var onErrorToGetAllChores: ((String) -> Void)?
     var onGetAllChoresSuccess: ((GetAllChoresResponse) -> Void)?
     var onChoresUpdated: (([TaskData]) -> Void)?
     
-    // MARK: - Properties
-    
+   
     private let choreService = ChoreService()
     
     private(set) var chores: [TaskData] = []
@@ -36,9 +32,10 @@ class AllChoreViewModel {
     
     private(set) var selectedMonth = Calendar.current.component(.month, from: Date())
     private(set) var selectedYear = Calendar.current.component(.year, from: Date())
+    private(set) var groupedChores: [ChoreDateGroup] = []
     
     private var hasMorePages: Bool {
-        currentPage < totalPages
+        self.currentPage < self.totalPages
     }
     
     var selectedStatus: ChoreStatus = .all
@@ -72,13 +69,19 @@ class AllChoreViewModel {
     func fetchAllChores(childId: String) async {
         
         guard !isLoading, !isLoadingMore else { return }
-        
+
         // Reset pagination for initial request
         self.currentChildId = childId
         self.currentPage = 1
         self.totalPages = 1
         self.chores.removeAll()
-        
+        self.groupedChores.removeAll()
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            self.onChoresUpdated?(self.chores)   // keep UI in sync with data
+        }
+
         await fetchChores(childId: childId, page: 1, isFirstPage: true)
     }
     
@@ -92,33 +95,23 @@ class AllChoreViewModel {
               currentChildId == childId else {
             return
         }
-        
-        let nextPage = currentPage + 1
-        
-        await fetchChores(
-            childId: childId,
-            page: nextPage,
-            isFirstPage: false
-        )
+        let nextPage = self.currentPage + 1
+        await self.fetchChores(childId: childId, page: nextPage, isFirstPage: false)
     }
     
     // MARK: - API Call
     
-    private func fetchChores(
-        childId: String,
-        page: Int,
-        isFirstPage: Bool
-    ) async {
+    private func fetchChores(childId: String, page: Int, isFirstPage: Bool) async {
         
         if isFirstPage {
-            isLoading = true
+            self.isLoading = true
             
             DispatchQueue.main.async { [weak self] in
                 self?.onLoadingChanged?(true)
             }
             
         } else {
-            isLoadingMore = true
+            self.isLoadingMore = true
             
             DispatchQueue.main.async { [weak self] in
                 self?.onLoadingMoreChanged?(true)
@@ -136,11 +129,8 @@ class AllChoreViewModel {
         )
         
         do {
-            
             // API Call
-            let response = try await choreService.getAllChores(
-                request: requestBody
-            )
+            let response = try await choreService.getAllChores(request: requestBody)
             
             // Validate Response
             guard response.data?.success ?? false,
@@ -187,11 +177,17 @@ class AllChoreViewModel {
                     isLoadingMore = false
                 }
                 
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.onLoadingChanged?(false)
+//                    self?.onLoadingMoreChanged?(false)
+//                    self?.onErrorToGetAllChores?(errorMessage)
+//                }
+                
                 DispatchQueue.main.async { [weak self] in
-                    
                     self?.onLoadingChanged?(false)
                     self?.onLoadingMoreChanged?(false)
                     self?.onErrorToGetAllChores?(errorMessage)
+                    if isFirstPage { self?.onChoresUpdated?(self?.chores ?? []) }  // shows NoChoresCVCell
                 }
                 
                 return
@@ -203,15 +199,19 @@ class AllChoreViewModel {
             
             // Store Tasks
             if isFirstPage {
-                chores = newTasks
+                self.chores = newTasks
             } else {
-                chores.append(contentsOf: newTasks)
+                self.chores.append(contentsOf: newTasks)
             }
             
             // Update Pagination
-            currentPage = page
-            totalPages = pagination.totalPages
+            self.currentPage = page
+            self.totalPages = pagination.totalPages
+            self.groupChoresByDate()
             
+            print("Total chores:", self.chores.count)
+            print("Grouped dates:", self.groupedChores.count)
+
             // Reset Loading
             isLoading = false
             isLoadingMore = false
@@ -236,24 +236,62 @@ class AllChoreViewModel {
             }
             
             DispatchQueue.main.async { [weak self] in
-                
                 self?.onLoadingChanged?(false)
                 self?.onLoadingMoreChanged?(false)
-                
                 self?.onErrorToGetAllChores?(error.localizedDescription)
             }
         }
     }
     
-
-    // MARK: - Reset Pagination
+    private func groupChoresByDate() {
+        
+        let grouped = Dictionary(grouping: chores) { chore in
+            String((chore.dueDate ?? "").prefix(10))
+        }
+        
+        self.groupedChores = grouped
+            .filter { !$0.key.isEmpty }
+            .keys
+            .sorted()
+            .map { date in
+                ChoreDateGroup(
+                    date: date,
+                    chores: grouped[date] ?? []
+                )
+            }
+    }
+    
+// MARK Reset Pagination
     
     func resetPagination() {
-        
-        currentPage = 1
-        totalPages = 1
-        chores.removeAll()
+        self.currentPage = 1
+        self.totalPages = 1
+        self.chores.removeAll()
+        self.groupedChores.removeAll()
     }
 }
 
 
+struct ChoreDateGroup {
+    let date: String
+    let chores: [TaskData]
+    
+    // MARK Formatted Date for UI
+    
+    var formattedDate: String {
+        
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "yyyy-MM-dd"
+        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+        
+        let outputFormatter = DateFormatter()
+        outputFormatter.dateFormat = "dd MMM yyyy"
+        outputFormatter.locale = Locale(identifier: "en_US")
+        
+        guard let dateObject = inputFormatter.date(from: date) else {
+            return date
+        }
+        
+        return outputFormatter.string(from: dateObject)
+    }
+}
