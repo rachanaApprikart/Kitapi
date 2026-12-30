@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="NoChoresCVCell" customModule="Kitapi" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="299" height="436"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="299" height="436"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6O8-cP-3Qp">
+                        <rect key="frame" x="0.0" y="0.0" width="299" height="436"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tIR-nP-bTO">
+                                <rect key="frame" x="128.66666666666666" y="186.66666666666666" width="42" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h3m-In-js3">
+                                <rect key="frame" x="128.66666666666666" y="213.66666666666666" width="42" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="h3m-In-js3" firstAttribute="top" secondItem="tIR-nP-bTO" secondAttribute="bottom" constant="6" id="FEw-04-ixw"/>
+                            <constraint firstItem="tIR-nP-bTO" firstAttribute="centerY" secondItem="6O8-cP-3Qp" secondAttribute="centerY" multiplier="0.9" constant="1" id="WiQ-ih-qAM"/>
+                            <constraint firstItem="h3m-In-js3" firstAttribute="centerX" secondItem="6O8-cP-3Qp" secondAttribute="centerX" id="eqG-YK-8g3"/>
+                            <constraint firstItem="tIR-nP-bTO" firstAttribute="centerX" secondItem="6O8-cP-3Qp" secondAttribute="centerX" id="vep-Ra-CYK"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="6O8-cP-3Qp" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="a2a-vK-Zzq"/>
+                <constraint firstAttribute="bottom" secondItem="6O8-cP-3Qp" secondAttribute="bottom" id="qSL-1e-Zyb"/>
+                <constraint firstItem="6O8-cP-3Qp" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="ssb-cY-Paw"/>
+                <constraint firstAttribute="trailing" secondItem="6O8-cP-3Qp" secondAttribute="trailing" id="vEN-Lg-Lfb"/>
+            </constraints>
+            <size key="customSize" width="299" height="436"/>
+            <connections>
+                <outlet property="messageLabel" destination="tIR-nP-bTO" id="r2V-0J-22Z"/>
+                <outlet property="subtitleLabel" destination="h3m-In-js3" id="ulp-RB-LvK"/>
+            </connections>
+            <point key="canvasLocation" x="191.6030534351145" y="123.23943661971832"/>
+        </collectionViewCell>
+    </objects>
+</document>

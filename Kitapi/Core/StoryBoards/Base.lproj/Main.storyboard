@@ -340,17 +340,17 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="gG2-sJ-SOC" firstAttribute="top" secondItem="fJH-gQ-HVX" secondAttribute="top" id="4Tg-oV-klI"/>
-                            <constraint firstAttribute="bottom" secondItem="myp-jx-MCz" secondAttribute="bottom" id="Dzc-SH-Vbe"/>
+                            <constraint firstAttribute="trailing" secondItem="myp-jx-MCz" secondAttribute="trailing" id="E9p-hh-zuY"/>
                             <constraint firstItem="1tP-hb-fAc" firstAttribute="leading" secondItem="fJH-gQ-HVX" secondAttribute="leading" id="EVw-6O-hPU"/>
-                            <constraint firstItem="myp-jx-MCz" firstAttribute="top" secondItem="ifU-bF-lZ2" secondAttribute="top" id="Eou-ma-lbk"/>
                             <constraint firstAttribute="bottom" secondItem="1tP-hb-fAc" secondAttribute="bottom" id="G0x-5T-MeS"/>
+                            <constraint firstItem="myp-jx-MCz" firstAttribute="leading" secondItem="ifU-bF-lZ2" secondAttribute="leading" id="N65-sn-PvC"/>
                             <constraint firstItem="gG2-sJ-SOC" firstAttribute="leading" secondItem="fJH-gQ-HVX" secondAttribute="leading" id="NSn-OZ-Q68"/>
-                            <constraint firstItem="fJH-gQ-HVX" firstAttribute="trailing" secondItem="myp-jx-MCz" secondAttribute="trailing" id="QLf-dj-AYV"/>
                             <constraint firstItem="gG2-sJ-SOC" firstAttribute="bottom" secondItem="ifU-bF-lZ2" secondAttribute="bottom" id="THQ-8j-kAQ"/>
                             <constraint firstItem="gG2-sJ-SOC" firstAttribute="trailing" secondItem="fJH-gQ-HVX" secondAttribute="trailing" id="VT2-LA-2a4"/>
                             <constraint firstItem="1tP-hb-fAc" firstAttribute="trailing" secondItem="fJH-gQ-HVX" secondAttribute="trailing" id="YPq-cT-OlJ"/>
                             <constraint firstItem="1tP-hb-fAc" firstAttribute="top" secondItem="ifU-bF-lZ2" secondAttribute="top" id="ik4-iJ-Tgr"/>
-                            <constraint firstItem="myp-jx-MCz" firstAttribute="leading" secondItem="fJH-gQ-HVX" secondAttribute="leading" id="vu8-1k-iWD"/>
+                            <constraint firstItem="myp-jx-MCz" firstAttribute="top" secondItem="ifU-bF-lZ2" secondAttribute="top" id="tBY-VX-LOd"/>
+                            <constraint firstAttribute="bottom" secondItem="myp-jx-MCz" secondAttribute="bottom" id="tS9-nC-oIZ"/>
                         </constraints>
                     </view>
                     <connections>
@@ -370,7 +370,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Vdx-I6-AoY" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="558" y="-1268"/>
+            <point key="canvasLocation" x="556.48854961832058" y="-1268.3098591549297"/>
         </scene>
         <!--Image Picker View Controller-->
         <scene sceneID="bf6-ov-Csa">

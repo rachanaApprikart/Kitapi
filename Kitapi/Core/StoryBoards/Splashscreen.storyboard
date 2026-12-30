@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -21,32 +21,24 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
-                            <view contentMode="scaleToFill" id="bDQ-oL-cK9">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dJz-QL-BmA">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="kitapati" translatesAutoresizingMaskIntoConstraints="NO" id="rpT-of-4Ve">
-                                        <rect key="frame" x="136.66666666666666" y="366" width="119.99999999999997" height="120"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="120" id="7ba-fF-cDy"/>
-                                            <constraint firstAttribute="width" constant="120" id="j7Q-st-lQk"/>
-                                        </constraints>
+                                        <rect key="frame" x="125.66666666666667" y="356" width="141.66666666666663" height="140"/>
                                     </imageView>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Kitapi" translatesAutoresizingMaskIntoConstraints="NO" id="SJS-p2-8Gf">
-                                        <rect key="frame" x="136.66666666666666" y="433.33333333333331" width="119.99999999999997" height="45"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="120" id="TDU-gY-fjV"/>
-                                            <constraint firstAttribute="height" constant="45" id="t9U-jz-Bd5"/>
-                                        </constraints>
+                                        <rect key="frame" x="124.33333333333333" y="428.66666666666669" width="144.66666666666669" height="55"/>
                                     </imageView>
                                 </subviews>
-                                <viewLayoutGuide key="safeArea" id="Lwx-RC-y2G"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="centerY" secondItem="bDQ-oL-cK9" secondAttribute="centerY" id="BZH-HF-hDh"/>
-                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="centerX" secondItem="bDQ-oL-cK9" secondAttribute="centerX" id="G5x-oe-snP"/>
-                                    <constraint firstItem="SJS-p2-8Gf" firstAttribute="centerY" secondItem="bDQ-oL-cK9" secondAttribute="centerY" multiplier="1.07" id="dH3-v3-Xzf"/>
-                                    <constraint firstItem="SJS-p2-8Gf" firstAttribute="centerX" secondItem="bDQ-oL-cK9" secondAttribute="centerX" id="qTD-G6-o1v"/>
+                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="width" secondItem="dJz-QL-BmA" secondAttribute="width" multiplier="0.360475" id="LU4-iN-B68"/>
+                                    <constraint firstItem="SJS-p2-8Gf" firstAttribute="centerY" secondItem="dJz-QL-BmA" secondAttribute="centerY" constant="30" id="OPQ-0I-tOd"/>
+                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="centerY" secondItem="dJz-QL-BmA" secondAttribute="centerY" id="Slg-m2-L2K"/>
+                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="height" secondItem="dJz-QL-BmA" secondAttribute="height" multiplier="0.164319" id="ZFK-C8-87u"/>
+                                    <constraint firstItem="SJS-p2-8Gf" firstAttribute="centerX" secondItem="dJz-QL-BmA" secondAttribute="centerX" id="rm9-uP-4iN"/>
+                                    <constraint firstItem="rpT-of-4Ve" firstAttribute="centerX" secondItem="dJz-QL-BmA" secondAttribute="centerX" id="sct-Bw-Btp"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -54,9 +46,13 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="vbP-ka-Uu1" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="4Ao-Rs-6R8"/>
+                            <constraint firstAttribute="bottom" secondItem="dJz-QL-BmA" secondAttribute="bottom" id="GeT-J7-xGh"/>
                             <constraint firstItem="vbP-ka-Uu1" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="SHo-Ze-dVc"/>
+                            <constraint firstItem="dJz-QL-BmA" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="UMq-s7-1M1"/>
                             <constraint firstAttribute="bottom" secondItem="vbP-ka-Uu1" secondAttribute="bottom" id="VwV-zf-QoE"/>
                             <constraint firstAttribute="trailing" secondItem="vbP-ka-Uu1" secondAttribute="trailing" id="e7h-qS-xAc"/>
+                            <constraint firstItem="dJz-QL-BmA" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="fDC-Zd-lCO"/>
+                            <constraint firstItem="dJz-QL-BmA" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="wrm-0v-EkI"/>
                         </constraints>
                     </view>
                     <connections>

@@ -51,6 +51,7 @@ struct ProfilePicture: Codable {
 
 enum Mimetype: String, Codable {
     // MARK: - Image
+    case imageAny = "image/*"
     case imageJPEG = "image/jpeg"
     case imageJPG = "image/jpg"
     case imagePNG = "image/png"
@@ -76,6 +77,15 @@ enum Mimetype: String, Codable {
     case audioOGG = "audio/ogg"
     case audioWebM = "audio/webm"
     case audioFLAC = "audio/flac"
+
+    case unknown
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let value = try container.decode(String.self)
+        // Optional media metadata must not discard an otherwise valid API response.
+        self = Mimetype(rawValue: value) ?? .unknown
+    }
 }
 
 

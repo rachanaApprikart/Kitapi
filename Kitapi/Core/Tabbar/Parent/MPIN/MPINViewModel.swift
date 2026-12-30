@@ -1,3 +1,10 @@
+//
+//  MPINViewModel.swift
+//  Kitapi
+//
+//  Created by Suneel on 05/08/26.
+// verify mpin 11/08
+
 import Foundation
 
 class MPINViewModel {
@@ -169,17 +176,32 @@ class MPINViewModel {
                     case .requestFailed(let error):
                         errorMessage = error.localizedDescription
                         
-                    case .authenticationFailed(_):
-                        DispatchQueue.main.async { [weak self] in
-                            self?.onLoadingChanged?(false)
-                        }
-                        return
+                    case .authenticationFailed(let errorResponse):
                         
+                        let message = errorResponse.message ?? "Authentication failed"
+
+                        if message == "Token has been invalidated. Please login again." {
+                               // SessionManager already handles reauthentication.
+                               DispatchQueue.main.async { [weak self] in
+                                   self?.onLoadingChanged?(false)
+                               }
+                               return
+                           }
+
+                           // Invalid or locked MPIN, or another authentication error as this also throws 401 error for 3 attempts and then 403 error
+
+                           DispatchQueue.main.async { [weak self] in
+                               self?.onLoadingChanged?(false)
+                               self?.onDisableChildModeError?(message)
+                           }
+
+                           return
                     default:
                         errorMessage = "Something went wrong"
+                        
                     }
                 } else {
-                    errorMessage = response.data?.message ?? "Failed to disable witn MPIN"
+                    errorMessage = response.data?.message ?? "Failed to disable with MPIN"
                 }
                 
                 DispatchQueue.main.async { [weak self] in

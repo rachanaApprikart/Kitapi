@@ -99,6 +99,8 @@ struct GetAllChoresRequest: Codable {
     let status: ChoreStatus
     let childId: String
     let sortOrder: String
+    var month: String?
+    var year: String?
 }
 
 struct GetAllChoresResponse: Codable {
@@ -181,6 +183,7 @@ struct UpdateData: Codable {
     let task: TaskData
     let child: Child
 }
+
 
 
 

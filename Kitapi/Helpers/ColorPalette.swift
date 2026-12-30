@@ -23,8 +23,10 @@ extension UIColor {
     static let goldenPrimaryColor = UIColor(red: 252/255.0, green: 218/255.0, blue: 128/255.0, alpha: 1)
     static let brownPrimaryColor = UIColor(red: 232/255.0, green: 158/255.0, blue: 0/255.0, alpha: 1)
     static let lightYellowPrimaryColor = UIColor(red: 255/255.0, green: 247/255.0, blue: 230/255.0, alpha: 1)
+    static let darkYellowPrimaryColor = UIColor(red: 249/255.0, green: 218/255.0, blue: 103/255.0, alpha: 1.0)
     static let purplePrimaryColor = UIColor(red: 137/255.0, green: 54/255.0, blue: 133/255.0, alpha: 1)
     static let bluePrimaryColor = UIColor(red: 24/255.0, green: 54/255.0, blue: 100/255.0, alpha: 1)
+    static let darkPurplePrimaryColor = UIColor(red: 76/255.0, green: 5/255.0, blue: 122/255.0, alpha: 1)
 
 
     static let labelPlaceholderColor = UIColor(red: 61/255.0, green: 61/255.0, blue: 61/255.0, alpha: 1)

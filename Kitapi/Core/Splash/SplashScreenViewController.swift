@@ -31,6 +31,11 @@ class SplashScreenViewController: UIViewController {
         }
 
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        self.setSplashScreenUI()
+    }
 
     private func setUpRootVC() -> UIViewController? {
 
